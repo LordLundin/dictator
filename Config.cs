@@ -20,11 +20,8 @@ public class Config
 
         if (!File.Exists(configPath))
         {
-            var defaultConfig = new Config();
-            var json = JsonSerializer.Serialize(defaultConfig, JsonOptions);
-            File.WriteAllText(configPath, json);
             throw new InvalidOperationException(
-                $"No config.json found. A template has been created at:\n{configPath}\n\nPlease add your OpenAI API key and restart.");
+                $"No config.json found. Please place a config.json next to the exe at:\n{configPath}\n\nSee config.example.json for the format.");
         }
 
         var text = File.ReadAllText(configPath);
